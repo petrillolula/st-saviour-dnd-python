@@ -1,9 +1,10 @@
 import random
 import time
 
+from player import Player
 from draw import draw_d20, draw_d6, draw_d4
 
-def print_dramatic_text(text: str, delay=0.1):
+def print_dramatic_text(text: str, delay=0.06):
     for char in text:
         print(char, end='', flush=True)
         time.sleep(delay)
@@ -19,9 +20,73 @@ if __name__ == '__main__':
     name = input('Name: ')
     role = input('Role: ')
 
-    print('Your name is ' + name + ' and your role is ' + role + '.')
-    print_dramatic_text('Our adventure begins in a shady tavern ...')
+    player_one = Player(name, role)
 
-    input('Press Enter to roll a d6.')
+    print('Your name is ' + player_one.name + ' and your role is ' + player_one.role + '.')
+    print('Press enter to roll for your stats.')
+
+    input('Strength:')
+    strength = random.randint(1,20)
+    draw_d20(strength)
+
+    input('Intelligence:')
+    intelligence = random.randint(1,20)
+    draw_d20(intelligence)
+
+    input('Dexterity:')
+    dexterity = random.randint(1,20)
+    draw_d20(dexterity)
+
+    print(f'Your strength stat is: {strength}')
+    print(f'Your intelligence stat is: {intelligence}')
+    print(f'Your dexterity stat is: {dexterity}')
+    print('')
+
+    print_dramatic_text('You begin your adventure in a gloomy forest, dazed and unsure of how you got there. Two paths appear before you, to the left you see a dirt road leading deeper into a dark eerie forest with no signs of life. The path to the right guides you towards a wooden bridge above a distant ocean to a lively forest.')
+
+    #player_one.take_damage(33)
+    
+    direction = input('Do you choose to go left (L) or right (R)? ')
+    if direction == "R":
+        print_dramatic_text('You begin to walk the bridge, however as you advance you hear faint creaking sounds. With no other option, you continue forward and just as you begin to step your foot off the bridge, the wood beneath you cracks, throwing you downwards straight into the ocean.')
+        player_one.take_damage(100)
+        exit
+    elif direction == "L":
+        print_dramatic_text('You decide to brave the woods and begin your long treacherous walk through the forest. You have to maneuver your way through the many trees and vines before you and you stumble through the path at times but this direction seems relatively safe.')
+    else:
+        print("Invalid choice.")
+        exit
+
+
+    print('')
+    print_dramatic_text('After a grueling walk, you spot a old quaint cottage in the distance. As you get closer you notice that the lights are on but when you reach the door and knock, no one answers. What do you do?')
+    print('')
+    cottage = input('Do you try to break in (1), go around the back of the house (2), or disregard the cottage and head back to the forest (3)?')
+    
+    if cottage == "1":
+        if dexterity >= 15:
+            print_dramatic_text('First, you attempt to pick the lock and with your great dexterirty you expertly open the door')
+        elif strength >=15:
+            print_dramatic_text('First, you attempt to pick the lock but immediatly discover you do not have the right skills.')
+            print_dramatic_text('Next, you attempt to break down the door and with your high strength you easily break it down')
+        elif dexterity <=14 and strength <=14:
+            print_dramatic_text('First, you attempt to pick the lock but immediatly discover you do not have the right skills.')
+            print_dramatic_text('Next, you attempt to break down the door but you are not strong enough and you injure your shoulder as a result')
+            player_one.take_damage(10)
+            print_dramatic_text('Your strength and dexterity stats are too low. You can not pick the lock or break down the door so you head back to the forest.')
+    elif cottage == "2":
+        print_dramatic_text('')
+    else: 
+        print_dramatic_text('')
+
+    
+    input('Press Enter to roll a d6 to determine where you search and what you come across.')
     roll = random.randint(1, 6)
     draw_d6(roll)
+    if roll <= 2:
+        print('You decide to search the ')
+    elif roll <= 4:
+        print('2...')
+    else:
+        print('3...')
+    
