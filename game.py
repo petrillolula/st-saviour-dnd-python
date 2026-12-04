@@ -64,7 +64,8 @@ if __name__ == '__main__':
     if cottage == "1":
         if dexterity >= 15:
             print_dramatic_text('First, you attempt to pick the lock and with your great dexterirty you expertly open the door')
-            print_dramatic_text('The door is now open and you step inside.')
+            print_dramatic_text('The door is now open and you step inside. You find a potiong')
+            has_potion = True
         elif strength >=15:
             print_dramatic_text('First, you attempt to pick the lock but immediatly discover you do not have the right skills.')
             print_dramatic_text('Next, you attempt to break down the door and with your high strength you easily break it down')
@@ -83,6 +84,8 @@ if __name__ == '__main__':
     elif cottage == "3":  
         print_dramatic_text('')
 
+    if has_potion == True:
+        print('player wins')
     
    # input('Press Enter to roll a d6 to determine where you search and what you come across.')
     #roll = random.randint(1, 6)
