@@ -43,8 +43,6 @@ if __name__ == '__main__':
     print('')
 
     print_dramatic_text('You begin your adventure in a gloomy forest, dazed and unsure of how you got there. Two paths appear before you, to the left you see a dirt road leading deeper into a dark eerie forest with no signs of life. The path to the right guides you towards a wooden bridge above a distant ocean to a lively forest.')
-
-    #player_one.take_damage(33)
     
     direction = input('Do you choose to go left (L) or right (R)? ')
     if direction == "R":
@@ -66,6 +64,7 @@ if __name__ == '__main__':
     if cottage == "1":
         if dexterity >= 15:
             print_dramatic_text('First, you attempt to pick the lock and with your great dexterirty you expertly open the door')
+            print_dramatic_text('The door is now open and you step inside.')
         elif strength >=15:
             print_dramatic_text('First, you attempt to pick the lock but immediatly discover you do not have the right skills.')
             print_dramatic_text('Next, you attempt to break down the door and with your high strength you easily break it down')
@@ -75,18 +74,23 @@ if __name__ == '__main__':
             player_one.take_damage(10)
             print_dramatic_text('Your strength and dexterity stats are too low. You can not pick the lock or break down the door so you head back to the forest.')
     elif cottage == "2":
-        print_dramatic_text('')
-    else: 
+            if intelligence >= 12:
+                print_dramatic_text('You use your high intelligence and find')
+            if intelligence <= 11:
+                print_dramatic_text('You look around the back but you dont seem to have the intelligence to find whatever it is you were looking for.')
+                print_dramatic_text('As you head back to the forest, you aren\'t paying attention and you trip over a rock and fall on your face')
+                player_one.take_damage(20)
+    elif cottage == "3":  
         print_dramatic_text('')
 
     
-    input('Press Enter to roll a d6 to determine where you search and what you come across.')
-    roll = random.randint(1, 6)
-    draw_d6(roll)
-    if roll <= 2:
-        print('You decide to search the ')
-    elif roll <= 4:
-        print('2...')
-    else:
-        print('3...')
+   # input('Press Enter to roll a d6 to determine where you search and what you come across.')
+    #roll = random.randint(1, 6)
+   # draw_d6(roll)
+   # if roll <= 2:
+   #     print('You decide to search the ')
+  #  elif roll <= 4:
+     #   print('2...')
+    #else:
+      #  print('3...')
     

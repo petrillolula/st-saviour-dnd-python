@@ -24,4 +24,4 @@ class Player:
             self.is_alive = False
             print(f'{self.name} the {self.role} took fatal damage!')
         else:
-            print(f'{self.name} the {self.role} took {damage}!')
+            print(f'{self.name} the {self.role} took {damage} damage!')
