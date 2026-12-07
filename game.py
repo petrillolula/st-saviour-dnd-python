@@ -61,39 +61,54 @@ if __name__ == '__main__':
     print('')
     cottage = input('Do you try to break in (1), go around the back of the house (2), or disregard the cottage and head back to the forest (3)?')
     
+    print('')
     if cottage == "1":
         if dexterity >= 15:
             print_dramatic_text('First, you attempt to pick the lock and with your great dexterirty you expertly open the door')
+            print('')
             print_dramatic_text('The door is now open and you step inside. You find a potiong')
             has_potion = True
+
         elif strength >=15:
             print_dramatic_text('First, you attempt to pick the lock but immediatly discover you do not have the right skills.')
-            print_dramatic_text('Next, you attempt to break down the door and with your high strength you easily break it down')
+            print_dramatic_text('Next, you attempt to break down the door and with your high strength you easily break it open')
+            print('')
+            print_dramatic_text('When you enter the cabin you find a potion and leave')
+
         elif dexterity <=14 and strength <=14:
             print_dramatic_text('First, you attempt to pick the lock but immediatly discover you do not have the right skills.')
             print_dramatic_text('Next, you attempt to break down the door but you are not strong enough and you injure your shoulder as a result')
             player_one.take_damage(10)
-            print_dramatic_text('Your strength and dexterity stats are too low. You can not pick the lock or break down the door so you head back to the forest.')
-    elif cottage == "2":
-            if intelligence >= 12:
-                print_dramatic_text('You use your high intelligence and find')
-            if intelligence <= 11:
-                print_dramatic_text('You look around the back but you dont seem to have the intelligence to find whatever it is you were looking for.')
-                print_dramatic_text('As you head back to the forest, you aren\'t paying attention and you trip over a rock and fall on your face')
-                player_one.take_damage(20)
-    elif cottage == "3":  
-        print_dramatic_text('')
+            print('')
+            print_dramatic_text('Your strength and dexterity stats are too low. You can not pick the lock or break down the door so you head back to the woods.')
 
-    if has_potion == True:
-        print('player wins')
+    elif cottage == "2":
+        if intelligence >= 12:
+            print_dramatic_text('You use your high intelligence and find something in the garden')
+        if intelligence <= 11:
+            print_dramatic_text('You look around the back but you dont seem to have the intelligence to find whatever it is you were looking for.')
+            print_dramatic_text('As you head back to the forest, you aren\'t paying attention and you trip over a rock and fall on your face')
+            player_one.take_damage(10)
+
+    elif cottage == "3":  
+        print_dramatic_text('You decide not to risk it so you turn away from the cottage and head back on your way.')
+
+    print('')
+    print_dramatic_text('As you start your walk again you start to worry that you will ever find your way out. However just as you were about to give up hope, you see a break in the trees and start running towards it. ' \
+    'Just as you think you are free, it feels as if you\'ve ran straight into a wall and you fall backwards. When you look up though, you see nothing that could have hit you. Just as you are about to try again a booming voice sounds behind you.')
+
+    #she says something about being trpped forever blah blah blah
     
-   # input('Press Enter to roll a d6 to determine where you search and what you come across.')
-    #roll = random.randint(1, 6)
-   # draw_d6(roll)
-   # if roll <= 2:
-   #     print('You decide to search the ')
-  #  elif roll <= 4:
-     #   print('2...')
-    #else:
-      #  print('3...')
+    print('')
+    print_dramatic_text('You know that there is no way out of here if you dont fight her. You know what you must do.')
+    input('Roll a d6 for your first move.')
+    move_one = random.randint(1,6)
+    draw_d6(move_one)
+
+    if move_one <= 2:
+        print('1...')
+    elif move_one <= 4:
+        print('2...')
+    else:
+        print('3...')
     
