@@ -1,4 +1,5 @@
 import random
+import sys
 
 # step 1: define your class
 class Player:
@@ -23,5 +24,6 @@ class Player:
         if self.health <= 0:
             self.is_alive = False
             print(f'{self.name} the {self.role} took fatal damage!')
+            sys.exit()
         else:
             print(f'{self.name} the {self.role} took {damage} damage!')

@@ -1,5 +1,6 @@
 import random
 import time
+import sys
 
 from player import Player
 from draw import draw_d20, draw_d6, draw_d4
@@ -26,15 +27,15 @@ if __name__ == '__main__':
     print('Press enter to roll for your stats.')
 
     input('Strength:')
-    strength = random.randint(1,20)
+    strength = random.randint(5,20)
     draw_d20(strength)
 
     input('Intelligence:')
-    intelligence = random.randint(1,20)
+    intelligence = random.randint(5,20)
     draw_d20(intelligence)
 
     input('Dexterity:')
-    dexterity = random.randint(1,20)
+    dexterity = random.randint(5,20)
     draw_d20(dexterity)
 
     print(f'Your strength stat is: {strength}')
@@ -48,50 +49,56 @@ if __name__ == '__main__':
     if direction == "R":
         print_dramatic_text('You begin to walk the bridge, however as you advance you hear faint creaking sounds. With no other option, you continue forward and just as you begin to step your foot off the bridge, the wood beneath you cracks, throwing you downwards straight into the ocean.')
         player_one.take_damage(100)
-        exit
+        
     elif direction == "L":
         print_dramatic_text('You decide to brave the woods and begin your long treacherous walk through the forest. You have to maneuver your way through the many trees and vines before you and you stumble through the path at times but this direction seems relatively safe.')
     else:
         print("Invalid choice.")
-        exit
+        sys.exit()
 
 
     print('')
     print_dramatic_text('After a grueling walk, you spot a old quaint cottage in the distance. As you get closer you notice that the lights are on but when you reach the door and knock, no one answers. What do you do?')
     print('')
-    cottage = input('Do you try to break in (1), go around the back of the house (2), or disregard the cottage and head back to the forest (3)?')
+    cottage = input('Do you try to break in (1), go around the back of the house (2), or disregard the cottage and head back to the forest (3)? Note: You should consider your stats when making this decision.')
     
     print('')
     if cottage == "1":
-        if dexterity >= 15:
+        if dexterity >= 13:
             print_dramatic_text('First, you attempt to pick the lock and with your great dexterirty you expertly open the door')
             print('')
-            print_dramatic_text('The door is now open and you step inside. You find a potiong')
+            print_dramatic_text('The door is now open and you step inside. You find a potion')
             has_potion = True
 
-        elif strength >=15:
+        elif strength >=13:
             print_dramatic_text('First, you attempt to pick the lock but immediatly discover you do not have the right skills.')
             print_dramatic_text('Next, you attempt to break down the door and with your high strength you easily break it open')
             print('')
             print_dramatic_text('When you enter the cabin you find a potion and leave')
+            has_potion =  True
 
-        elif dexterity <=14 and strength <=14:
+        elif dexterity <=12 and strength <=12:
             print_dramatic_text('First, you attempt to pick the lock but immediatly discover you do not have the right skills.')
             print_dramatic_text('Next, you attempt to break down the door but you are not strong enough and you injure your shoulder as a result')
             player_one.take_damage(10)
             print('')
-            print_dramatic_text('Your strength and dexterity stats are too low. You can not pick the lock or break down the door so you head back to the woods.')
+            print_dramatic_text('Your strength and dexterity stats are too low. You can not pick the lock or break down the door.')
+            has_potion = False
 
     elif cottage == "2":
-        if intelligence >= 12:
+        if intelligence >= 10:
             print_dramatic_text('You use your high intelligence and find something in the garden')
-        if intelligence <= 11:
+            has_potion = True
+        if intelligence <= 9:
             print_dramatic_text('You look around the back but you dont seem to have the intelligence to find whatever it is you were looking for.')
             print_dramatic_text('As you head back to the forest, you aren\'t paying attention and you trip over a rock and fall on your face')
             player_one.take_damage(10)
+            has_potion = False
 
     elif cottage == "3":  
         print_dramatic_text('You decide not to risk it so you turn away from the cottage and head back on your way.')
+        has_potion = False
+
 
     print('')
     print_dramatic_text('As you start your walk again you start to worry that you will ever find your way out. However just as you were about to give up hope, you see a break in the trees and start running towards it. ' \
@@ -107,8 +114,55 @@ if __name__ == '__main__':
 
     if move_one <= 2:
         print('1...')
+        player_one.take_damage(20)
     elif move_one <= 4:
         print('2...')
-    else:
+        player_one.take_damage(10)
+    elif move_one <= 6:
         print('3...')
-    
+
+    print('')
+    print_dramatic_text('Next move.')
+    input('Roll a d20 for your next move.')
+    move_two = random.randint(1,20)
+    draw_d20(move_two)
+
+    if move_two == 1:
+        print('1...')
+        player_one.take_damage(90)
+    elif move_two <= 5:
+        print('2...')
+        player_one.take_damage(60)
+    elif move_two <= 10:
+        print('3...')
+        player_one.take_damage(40)
+    elif move_two <= 15:
+        print('4...')
+        player_one.take_damage(20)
+    elif move_two <= 19:
+        print('5...')
+        player_one.take_damage(10)
+    elif move_two == 20:
+        print('6...')
+
+    print('')
+    print_dramatic_text('She comes at you and you try to dodge')
+    input('Roll a d4 for your next move.')
+    move_three = random.randint(1,4)
+    draw_d4(move_three)
+
+    if move_three == 1:
+        print('You couldnt dodge')
+        player_one.take_damage(20)
+    elif move_three <= 3:
+        print('You moved just barley in time but got grazed')
+        player_one.take_damage(10)
+    elif move_three == 4:
+        print('You dodged succesfully')
+
+    if has_potion == True:
+        print_dramatic_text('You suddenly remember the potion you found and use it')
+
+    if has_potion == False:
+        print_dramatic_text('If only you found something in that cottage')
+        player_one.take_damage(10)
