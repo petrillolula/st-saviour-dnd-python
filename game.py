@@ -117,14 +117,14 @@ if __name__ == '__main__':
 
     if move_one <= 2:
         print('1...')
-        player_one.take_damage(10)
+        player_one.take_damage(15)
     elif move_one <= 4:
         print('2...')
         player_one.take_damage(5)
-        final_boss.take_damage(5)
+        final_boss.take_damage(10)
     elif move_one <= 6:
         print('3...')
-        final_boss.take_damage(10)
+        final_boss.take_damage(15)
 
     print('')
     print_dramatic_text('Next move.')
@@ -134,25 +134,29 @@ if __name__ == '__main__':
 
     if move_two == 1:
         print('1...')
-        player_one.take_damage(60)
+        player_one.take_damage(40)
     elif move_two <= 5:
         print('2...')
-        player_one.take_damage(40)
+        player_one.take_damage(30)
     elif move_two <= 10:
         print('3...')
         player_one.take_damage(20)
+        final_boss.take_damage(10)
     elif move_two <= 15:
         print('4...')
         player_one.take_damage(10)
+        final_boss.take_damage(20)
     elif move_two <= 19:
         print('5...')
         player_one.take_damage(5)
+        final_boss.take_damage(30)
     elif move_two == 20:
         print('6...')
+        final_boss.take_damage(40)
 
     print('')
     print_dramatic_text('She comes at you and you try to dodge')
-    input('Roll a d4 for your next move.')
+    input('Roll a d4 for your dodge.')
     move_three = random.randint(1,4)
     draw_d4(move_three)
 
@@ -165,9 +169,39 @@ if __name__ == '__main__':
     elif move_three == 4:
         print('You dodged succesfully')
 
+    print_dramatic_text('She comes at you again, can you defend yourself?')
+
     if has_potion == True:
-        print_dramatic_text('You suddenly remember the potion you found and use it')
+        print_dramatic_text('You suddenly remember the potion you found and use it against her')
+        final_boss.take_damage(50)
 
     if has_potion == False:
         print_dramatic_text('If only you found something in that cottage')
-        player_one.take_damage(10)
+        print_dramatic_text('Oh well, guess that means you need to roll again')
+        input('Roll a d6 for your defense.')
+        move_four = random.randint(1,6)
+        draw_d4(move_four)
+        if move_four == 1:
+            print('1...')
+            final_boss.take_damage(10)
+        elif move_four == 2:
+            print('2...')
+            final_boss.take_damage(20)
+        elif move_four == 3:
+            print('3...')
+            final_boss.take_damage(30)
+        elif move_four == 4:
+            print('4...')
+            final_boss.take_damage(40)
+
+    print_dramatic_text('Both you and the witch are starting to get tired so you need to make one last move.')
+    print_dramatic_text('Choose which stat you would like to fight with. Note: choose your highest stat.')
+    chosen_stat = input('Strength        Dexterity        Intelligence')
+    if chosen_stat == strength:
+        print_dramatic_text('')
+    elif chosen_stat == dexterity:
+        print_dramatic_text('')
+    elif chosen_stat == intelligence:
+        print_dramatic_text('')
+        
+
