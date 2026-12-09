@@ -60,9 +60,9 @@ if __name__ == '__main__':
 
 
     print('')
-    print_dramatic_text('After a grueling walk, you spot a old quaint cottage in the distance. As you get closer you notice that the lights are on but when you reach the door and knock, no one answers. What do you do?')
+    print_dramatic_text('After a grueling walk, you spot a old brick house in the distance. As you approach you notice two collapsed houses seemingly made of straw and sticks beside the brick one. You ignore those and continue towards the last one finding that the lights are on, however, when you reach the door and knock, no one answers. What do you do?')
     print('')
-    cottage = input('Do you try to break in (1), go around the back of the house (2), or disregard the cottage and head back to the forest (3)? Note: You should consider your stats when making this decision.')
+    cottage = input('Do you try to break in (1), go around the back of the house (2), or disregard the house and head back to the forest (3)? Note: You should consider your stats when making this decision.')
     
     print('')
     if cottage == "1":
@@ -70,14 +70,14 @@ if __name__ == '__main__':
             print_dramatic_text('First, you attempt to pick the lock and with your great dexterirty you expertly open the door')
             print('')
             print_dramatic_text('The door is now open and you step inside. You find a potion')
-            has_potion = True
+            has_silver_blade = True
 
         elif strength >=13:
             print_dramatic_text('First, you attempt to pick the lock but immediatly discover you do not have the right skills.')
             print_dramatic_text('Next, you attempt to break down the door and with your high strength you easily break it open')
             print('')
             print_dramatic_text('When you enter the cabin you find a potion and leave')
-            has_potion =  True
+            has_silver_blade =  True
 
         elif dexterity <=12 and strength <=12:
             print_dramatic_text('First, you attempt to pick the lock but immediatly discover you do not have the right skills.')
@@ -85,21 +85,21 @@ if __name__ == '__main__':
             player_one.take_damage(10)
             print('')
             print_dramatic_text('Your strength and dexterity stats are too low. You can not pick the lock or break down the door.')
-            has_potion = False
+            has_silver_blade = False
 
     elif cottage == "2":
         if intelligence >= 10:
             print_dramatic_text('You use your high intelligence and find something in the garden')
-            has_potion = True
+            has_silver_blade = True
         if intelligence <= 9:
             print_dramatic_text('You look around the back but you dont seem to have the intelligence to find whatever it is you were looking for.')
             print_dramatic_text('As you head back to the forest, you aren\'t paying attention and you trip over a rock and fall on your face')
             player_one.take_damage(10)
-            has_potion = False
+            has_silver_blade = False
 
     elif cottage == "3":  
         print_dramatic_text('You decide not to risk it so you turn away from the cottage and head back on your way.')
-        has_potion = False
+        has_silver_blade = False
 
 
     print('')
@@ -171,11 +171,11 @@ if __name__ == '__main__':
 
     print_dramatic_text('She comes at you again, can you defend yourself?')
 
-    if has_potion == True:
+    if has_silver_blade == True:
         print_dramatic_text('You suddenly remember the potion you found and use it against her')
         final_boss.take_damage(50)
 
-    if has_potion == False:
+    if has_silver_blade == False:
         print_dramatic_text('If only you found something in that cottage')
         print_dramatic_text('Oh well, guess that means you need to roll again')
         input('Roll a d6 for your defense.')
