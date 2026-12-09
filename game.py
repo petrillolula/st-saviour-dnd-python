@@ -3,6 +3,7 @@ import time
 import sys
 
 from player import Player
+from player import Final_boss
 from draw import draw_d20, draw_d6, draw_d4
 
 def print_dramatic_text(text: str, delay=0.06):
@@ -22,6 +23,7 @@ if __name__ == '__main__':
     role = input('Role: ')
 
     player_one = Player(name, role)
+    final_boss = Final_boss()
 
     print('Your name is ' + player_one.name + ' and your role is ' + player_one.role + '.')
     print('Press enter to roll for your stats.')
@@ -106,6 +108,7 @@ if __name__ == '__main__':
 
     #she says something about being trpped forever blah blah blah
     
+
     print('')
     print_dramatic_text('You know that there is no way out of here if you dont fight her. You know what you must do.')
     input('Roll a d6 for your first move.')
@@ -114,12 +117,14 @@ if __name__ == '__main__':
 
     if move_one <= 2:
         print('1...')
-        player_one.take_damage(20)
+        player_one.take_damage(10)
     elif move_one <= 4:
         print('2...')
-        player_one.take_damage(10)
+        player_one.take_damage(5)
+        final_boss.take_damage(5)
     elif move_one <= 6:
         print('3...')
+        final_boss.take_damage(10)
 
     print('')
     print_dramatic_text('Next move.')
@@ -129,19 +134,19 @@ if __name__ == '__main__':
 
     if move_two == 1:
         print('1...')
-        player_one.take_damage(90)
+        player_one.take_damage(60)
     elif move_two <= 5:
         print('2...')
-        player_one.take_damage(60)
+        player_one.take_damage(40)
     elif move_two <= 10:
         print('3...')
-        player_one.take_damage(40)
+        player_one.take_damage(20)
     elif move_two <= 15:
         print('4...')
-        player_one.take_damage(20)
+        player_one.take_damage(10)
     elif move_two <= 19:
         print('5...')
-        player_one.take_damage(10)
+        player_one.take_damage(5)
     elif move_two == 20:
         print('6...')
 

@@ -10,7 +10,6 @@ class Player:
         self.name = name
         self.role = role
         self.health = 100
-        self.armor = 10.0
         self.is_alive = True
 
     def generate_stats(self):
@@ -27,3 +26,17 @@ class Player:
             sys.exit()
         else:
             print(f'{self.name} the {self.role} took {damage} damage!')
+
+class Final_boss:
+
+    def __init__(boss, name: str, role: str):
+        boss.health = 100
+        boss.is_alive = True
+
+    def take_damage(boss, damage: int):
+        boss.health -= damage
+        if boss.health <= 0:
+            boss.is_alive = False
+            print('The witch took fatal damage!')
+        else:
+            print(f'The witch took {damage} damage!')
