@@ -120,58 +120,56 @@ if __name__ == '__main__':
         print('You quickly dodge the wolfs attacks and land your own hit against it.')
         final_boss.take_damage(15)
 
+    print_dramatic_text('The wolf quickly prepares to attack again.')
     print('')
-    print_dramatic_text('Next move.')
     input('Roll a d20 for your next move.')
     move_two = random.randint(1,20)
     draw_d20(move_two)
 
     if move_two == 1:
-        print('1...')
+        print('The wolf easily counters your attack, hitting you right across your head, knocking you down ontoyour back. You get back up quickly but you start feeling dizzy.')
         player_one.take_damage(40)
     elif move_two <= 5:
-        print('2...')
+        print('The wolf easily counter your attack, clawing at your stomach and you feel blood start to seep through your shirt.')
         player_one.take_damage(30)
     elif move_two <= 10:
-        print('3...')
-        player_one.take_damage(20)
+        print('The wolf quickly counters your attack, but not before you manage to get your shoe off and chuck it at it\'s snout.')
         final_boss.take_damage(10)
+        player_one.take_damage(20)
     elif move_two <= 15:
-        print('4...')
+        print('The wolf quickly counters your attack, kicking you backwards. But you quickly recover and land a kick to it\'s leg.')
         player_one.take_damage(10)
         final_boss.take_damage(20)
     elif move_two <= 19:
-        print('5...')
-        player_one.take_damage(5)
+        print('The wolf attempts to counter your attack but you quickly move and manage a kich to it\'s snout.')
         final_boss.take_damage(30)
     elif move_two == 20:
-        print('6...')
+        print('Before the  wolf can even attempt to counter, you easily land another blow right to it\'s head.')
         final_boss.take_damage(40)
 
     print('')
-    print_dramatic_text('He comes at you and you try to dodge')
+    print_dramatic_text('It comes at you once again and you try to dodge.')
     input('Roll a d4 for your dodge.')
     move_three = random.randint(1,4)
     draw_d4(move_three)
 
     if move_three == 1:
-        print('You couldnt dodge')
+        print('You can\'t even begin to move out of the way before the wolf claws at you, your reaction much to slow to avoid harm.')
         player_one.take_damage(20)
     elif move_three <= 3:
-        print('You moved just barley in time but got grazed')
+        print('You manage to move out of the way just in time to avoid terrible injury but it\'s claw still grazes your shoulder.')
         player_one.take_damage(10)
     elif move_three == 4:
-        print('You dodged succesfully')
+        print('You dodged the wolf succesfully, moving out of the way before the wolfs claw can touch you.')
 
-    print_dramatic_text('It comes at you again, can you defend yourself?')
+    print_dramatic_text('It comes at you again, is there something you can use to defend yourself?')
 
     if has_silver_blade == True:
-        print_dramatic_text('You suddenly remember the blade you found and use it against her')
+        print_dramatic_text('You suddenly remember the silver blade you found earlier decide to use it against the wolf.')
         final_boss.take_damage(50)
 
     if has_silver_blade == False:
-        print_dramatic_text('If only you found something in that cottage')
-        print_dramatic_text('Oh well, guess that means you need to roll again')
+        print_dramatic_text('If only you found something in that cottage that you could use. With nothing else, you fight with your hands once again.')
         input('Roll a d6 for your defense.')
         move_four = random.randint(1,6)
         draw_d4(move_four)
@@ -190,8 +188,7 @@ if __name__ == '__main__':
 
     print_dramatic_text('Both you and the wolf are starting to get tired so you need to make one last move.')
     print_dramatic_text('Choose which stat you would like to fight with. Note: choose your highest stat.')
-    chosen_stat = input('Strength        Dexterity        Intelligence'
-    '')
+    chosen_stat = input('Strength        Dexterity        Intelligence':   )
     if chosen_stat == strength:
         print_dramatic_text('')
     elif chosen_stat == dexterity:
