@@ -23,21 +23,21 @@ if __name__ == '__main__':
     role = input('Role: ')
 
     player_one = Player(name, role)
-    final_boss = Final_boss()
+    final_boss = Final_boss(name, role)
 
     print('Your name is ' + player_one.name + ' and your role is ' + player_one.role + '.')
     print('Press enter to roll for your stats.')
 
     input('Strength:')
-    strength = random.randint(5,20)
+    strength = random.randint(8,20)
     draw_d20(strength)
 
     input('Intelligence:')
-    intelligence = random.randint(5,20)
+    intelligence = random.randint(8,20)
     draw_d20(intelligence)
 
     input('Dexterity:')
-    dexterity = random.randint(5,20)
+    dexterity = random.randint(8,20)
     draw_d20(dexterity)
 
     print(f'Your strength stat is: {strength}')
@@ -45,85 +45,79 @@ if __name__ == '__main__':
     print(f'Your dexterity stat is: {dexterity}')
     print('')
 
-    print_dramatic_text('You begin your adventure in a gloomy forest, dazed and unsure of how you got there. Two paths appear before you, to the left you see a dirt road leading deeper into a dark eerie forest with no signs of life. The path to the right guides you towards a wooden bridge above a distant ocean to a lively forest.')
-    
-    direction = input('Do you choose to go left (L) or right (R)? ')
+    print_dramatic_text('You begin your adventure in a gloomy forest, dazed and unsure of how you got there. As you look around you notice two paths. ' \
+    'To your left, a narrow dirt road winding deeper into the dark and eerie forest. To your right, a wooden bridge that stretches over a vast ocean, leading toward what appears to be a beautiful and lively forest.')
+    print('')
+
+    direction = input('If you want to find your way home, you must choose your way forward wisely. Do you follow the left (L) or right (R) path? ')
+    print('')
     if direction == "R":
-        print_dramatic_text('You begin to walk the bridge, however as you advance you hear faint creaking sounds. With no other option, you continue forward and just as you begin to step your foot off the bridge, the wood beneath you cracks, throwing you downwards straight into the ocean.')
+        print_dramatic_text('You decide to take the bridge, hoping the lively forest on the other side will be a safer route. However as you make your way across, you begin to hear faint creaking sounds beneath your feet. Before you can react, the wooden boards suddenly crack, sending you straight downwards into the ocean.')
         player_one.take_damage(100)
         
     elif direction == "L":
-        print_dramatic_text('You decide to brave the woods and begin your long treacherous walk through the forest. You have to maneuver your way through the many trees and vines before you and you stumble through the path at times but this direction seems relatively safe.')
+        print_dramatic_text('You decide to brave the woods and begin your long journey through the forest. As you make your way along the path, you maneuver your way around the many trees and vines without much trouble, this direction seems relatively safe. However, you begin to notice strange footprints scattered throughout the dirt path.')
     else:
         print("Invalid choice.")
         sys.exit()
 
-
     print('')
-    print_dramatic_text('After a grueling walk, you spot a old brick house in the distance. As you approach you notice two collapsed houses seemingly made of straw and sticks beside the brick one. You ignore those and continue towards the last one finding that the lights are on, however, when you reach the door and knock, no one answers. What do you do?')
+    print_dramatic_text('After a grueling walk through the forest, you spot a small weathered cabin in the distance. As you approach, you notice deep scratches along the outside and strange footprints once again, this time leading up to the entrance. The windows are dark and the cabin seems to be abandoned but you cautiously approach the door and knock. There is no answer. But maybe something inside could help you on your journey. What do you do?')
     print('')
-    cottage = input('Do you try to break in (1), go around the back of the house (2), or disregard the house and head back to the forest (3)? Note: You should consider your stats when making this decision.')
+    cottage = input('Do you try to break in (1), go around the back of the cabin (2), or disregard the house and cabin back to the forest (3)? Note: You should consider your stats when making this decision. ')
     
     print('')
     if cottage == "1":
         if dexterity >= 13:
-            print_dramatic_text('First, you attempt to pick the lock and with your great dexterirty you expertly open the door')
-            print('')
-            print_dramatic_text('The door is now open and you step inside. You find a potion')
+            print_dramatic_text('You first examine the doors lock carefuly and you manage to expertly pick it using your dexterity. ' \
+            'Slowly pushing open the door, you step into the dusty cottage. The room is filled witth old furniture and hunting equipment. After a long search you discover a small silver blade hidden inside of an old wooden chest. You take it with you, hoping it will come in handy')
             has_silver_blade = True
 
         elif strength >=13:
-            print_dramatic_text('First, you attempt to pick the lock but immediatly discover you do not have the right skills.')
-            print_dramatic_text('Next, you attempt to break down the door and with your high strength you easily break it open')
-            print('')
-            print_dramatic_text('When you enter the cabin you find a potion and leave')
+            print_dramatic_text('First, you attempt to pick the lock but quickly realize you do not have the necessary skills.' \
+            'Instead, you decide to force the door open and after a few attempts, using your strength, you break it open. ' \
+            'You step into the dust cottage. The room is filled witth old furniture and hunting equipment. After a long search you discover a small silver blade hidden inside of an old wooden chest. You take it with you, hoping it will come in handy')
             has_silver_blade =  True
 
         elif dexterity <=12 and strength <=12:
-            print_dramatic_text('First, you attempt to pick the lock but immediatly discover you do not have the right skills.')
-            print_dramatic_text('Next, you attempt to break down the door but you are not strong enough and you injure your shoulder as a result')
-            player_one.take_damage(10)
+            print_dramatic_text('First, you attempt to pick the lock but quickly realize you do not have the necessary skills.' \
+            'Frustrated, you try to force the door open but you are unable to break through. After many unsuccesful attempts, you strain your shoulder. ' \
+            'With no other way inside, you give up and return to the forest.')
+            player_one.take_damage(5)
             print('')
             print_dramatic_text('Your strength and dexterity stats are too low. You can not pick the lock or break down the door.')
             has_silver_blade = False
 
     elif cottage == "2":
-        if intelligence >= 10:
-            print_dramatic_text('You use your high intelligence and find something in the garden')
+        if intelligence >= 12:
+            print_dramatic_text('You decide to investigate the area surrounding the cottage rather than forcing your way in. As you make your way around the back, you see an overgrown garden and an old storage shed. You enter the shed and your eyes catch on a loose floorboard, under which you discoverv a silver blade. You take it, hoping it will come in handy as you head back to the forest.')
             has_silver_blade = True
-        if intelligence <= 9:
-            print_dramatic_text('You look around the back but you dont seem to have the intelligence to find whatever it is you were looking for.')
-            print_dramatic_text('As you head back to the forest, you aren\'t paying attention and you trip over a rock and fall on your face')
-            player_one.take_damage(10)
+        if intelligence <=11:
+            print_dramatic_text('You search the area behind the cottage but you find nothing that could be of use to you. You wander around but after a while come to the conclusion that you do not have the skills needed to find what you are looking for.' \
+            'Frustrated, you give up and head back to the forest. But as you turn around, you trip over a moss covered tree root and fall to the ground, injuring yourself.')
+            player_one.take_damage(5)
             has_silver_blade = False
 
     elif cottage == "3":  
-        print_dramatic_text('You decide not to risk it so you turn away from the cottage and head back on your way.')
+        print_dramatic_text('You decide that entering the abandoned cottage is too risky. You turn away and continue deeper into the forest.')
         has_silver_blade = False
 
-
     print('')
-    print_dramatic_text('As you start your walk again you start to worry that you will ever find your way out. However just as you were about to give up hope, you see a break in the trees and start running towards it. ' \
-    'Just as you think you are free, it feels as if you\'ve ran straight into a wall and you fall backwards. When you look up though, you see nothing that could have hit you. Just as you are about to try again a booming voice sounds behind you.')
-
-    #she says something about being trpped forever blah blah blah
-    
-
+    print_dramatic_text('As you continue deeper into the forest, the trees grow closer together, blocking out even more sunlight. Suddenly you hear a low growl coming from somewhere behind you. You turn around, only to find an enourmous wolf standing directly behind you. It slowly approaches and before you have time to react it lunges towards you, leaving you no choice but to fight.')    
     print('')
-    print_dramatic_text('You know that there is no way out of here if you dont fight her. You know what you must do.')
     input('Roll a d6 for your first move.')
     move_one = random.randint(1,6)
     draw_d6(move_one)
 
     if move_one <= 2:
-        print('1...')
+        print('You attemt to hit the wolf, but it quickly dodges your attack and knocks you back.')
         player_one.take_damage(15)
     elif move_one <= 4:
-        print('2...')
-        player_one.take_damage(5)
+        print('You manage to land a hit against the wolf, but it retalliates before you can move out of its way.')
         final_boss.take_damage(10)
+        player_one.take_damage(10)
     elif move_one <= 6:
-        print('3...')
+        print('You quickly dodge the wolfs attacks and land your own hit against it.')
         final_boss.take_damage(15)
 
     print('')
@@ -155,7 +149,7 @@ if __name__ == '__main__':
         final_boss.take_damage(40)
 
     print('')
-    print_dramatic_text('She comes at you and you try to dodge')
+    print_dramatic_text('He comes at you and you try to dodge')
     input('Roll a d4 for your dodge.')
     move_three = random.randint(1,4)
     draw_d4(move_three)
@@ -169,10 +163,10 @@ if __name__ == '__main__':
     elif move_three == 4:
         print('You dodged succesfully')
 
-    print_dramatic_text('She comes at you again, can you defend yourself?')
+    print_dramatic_text('It comes at you again, can you defend yourself?')
 
     if has_silver_blade == True:
-        print_dramatic_text('You suddenly remember the potion you found and use it against her')
+        print_dramatic_text('You suddenly remember the blade you found and use it against her')
         final_boss.take_damage(50)
 
     if has_silver_blade == False:
@@ -194,9 +188,10 @@ if __name__ == '__main__':
             print('4...')
             final_boss.take_damage(40)
 
-    print_dramatic_text('Both you and the witch are starting to get tired so you need to make one last move.')
+    print_dramatic_text('Both you and the wolf are starting to get tired so you need to make one last move.')
     print_dramatic_text('Choose which stat you would like to fight with. Note: choose your highest stat.')
-    chosen_stat = input('Strength        Dexterity        Intelligence')
+    chosen_stat = input('Strength        Dexterity        Intelligence'
+    '')
     if chosen_stat == strength:
         print_dramatic_text('')
     elif chosen_stat == dexterity:
