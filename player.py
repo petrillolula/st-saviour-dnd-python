@@ -37,6 +37,5 @@ class Final_boss:
         boss.health -= damage
         if boss.health <= 0:
             boss.is_alive = False
-            print('The Big Bad Wolf took has been defeated!')
         else:
             print(f'The Big Bad Wolf took {damage} damage!')
