@@ -6,7 +6,13 @@ from player import Player
 from player import Final_boss
 from draw import draw_d20, draw_d6, draw_d4
 
-def print_dramatic_text(text: str, delay=0.07):
+def print_dramatic_text(text: str, delay=0.05):
+    for char in text:
+        print(char, end='', flush=True)
+        time.sleep(delay)
+    print()
+#for the end text
+def print_ending_text(text: str, delay=0.4):
     for char in text:
         print(char, end='', flush=True)
         time.sleep(delay)
@@ -27,7 +33,7 @@ if __name__ == '__main__':
 
     print('Your name is ' + player_one.name + ' and your role is ' + player_one.role + '.')
     print('Press enter to roll for your stats.')
-
+    # each stat the player has is randomized between 6 and 20 and saved to be used in the game later
     input('Strength:')
     strength = random.randint(6,20)
     draw_d20(strength)
@@ -48,14 +54,18 @@ if __name__ == '__main__':
     print_dramatic_text('You begin your adventure in a gloomy forest, dazed and unsure of how you got there. As you look around you notice two paths. ')
     print_dramatic_text('To your left, a narrow dirt road winding deeper into the dark and eerie forest. To your right, a wooden bridge that stretches over a vast ocean, leading toward what appears to be a beautiful and lively forest.')
     print('')
-
+    # the player inputs a letter which leads to a corresponding path
+    # if the right path kills the player sys.exit() stops the game completely but if the player has a high enough intelligence they can avoid death
     direction = input('If you want to find your way home, you must choose your way forward wisely. Do you follow the left (L) or right (R) path? ').upper()
     print('')
     if direction == "R":
-        print_dramatic_text('You decide to take the bridge, hoping the lively forest on the other side will be a safer route. However as you make your way across, you begin to hear faint creaking sounds beneath your feet. Before you can react, the wooden boards suddenly crack, sending you straight downwards into the ocean.')
-        player_one.take_damage(100)
-        print('THE END')
-        sys.exit()
+        if intelligence >= 15:
+            print_dramatic_text('You are about to cross the bridge when you notice how weathered the wood looks. You step back and decide not to trust the rickety bridge. You turn back and head to the forest.')
+        elif intelligence < 15:
+            print_dramatic_text('You decide to take the bridge, hoping the lively forest on the other side will be a safer route. However as you make your way across, you begin to hear faint creaking sounds beneath your feet. Before you can react, the wooden boards suddenly crack, sending you straight downwards into the ocean.')
+            player_one.take_damage(100)
+            print_ending_text('THE END')
+            sys.exit()
     elif direction == "L":
         print_dramatic_text('You decide to brave the woods and begin your long journey through the forest. As you make your way along the path, you maneuver your way around the many trees and vines without much trouble, this direction seems relatively safe. However, you begin to notice strange footprints scattered throughout the dirt path.')
     else:
@@ -66,7 +76,7 @@ if __name__ == '__main__':
     print_dramatic_text('After a grueling walk through the forest, you spot a small weathered cabin in the distance. As you approach, you notice deep scratches along the outside and strange footprints once again, this time leading up to the entrance. The windows are dark and the cabin seems to be abandoned but you cautiously approach the door and knock. There is no answer. But maybe something inside could help you on your journey. What do you do?')
     print('')
     cottage = input('Do you 1) try to break in, 2) go around the back of the cabin, or 3) disregard the house and head back to the forest (3)? Note: You should consider your stats when making this decision. ')
-    
+    # when the input for cottage is each number the if statements determine if the players random stats are enough to gain the blade which is kept in a bool value
     print('')
     if cottage == "1":
         if dexterity >= 14:
@@ -106,8 +116,23 @@ if __name__ == '__main__':
         print("Invalid choice.")
         sys.exit()
 
+    # two dice rols are made and if they are equal to eachother then the player is given a boost to their overall health
+    print_dramatic_text('While you get back on your journey to escape the forest, you stumble upon a beautiful glistening pond. You don\'t understand why but you feel compelled to walk further. Just by getting closer to the pond you feel stronger somehow, it appears as if this pond could benefit you greatly. Curious, you reach out your hands in a cup and gather water to sip from.')
+    input('Roll two d4\'s to determine if this magical pond may help you. You must roll doubles to gain an advantage.')
+    d1 = random.randint(1,4)
+    d2 = random.randint(1,4)
+    draw_d4(d1)
+    draw_d4(d2)
+    if d1 == d2:
+        print_dramatic_text('As you bring the water up to your lips and take a sip, you feel a great mysical element in your hands. When you finish the water you feel as though nothing had happened but after a moment you feel a pull in your chest and look down to see a blinding light coming from inside you. As the light dwindles, you feel stonger, as if you could do anything. After a moment of basking in the feeling you stand up and get back on your way with a renewed determination ')
+        player_one.pond_boost(20)
+    else:
+        print_dramatic_text('You bring the water up to your lips and take a sip. When you finish the water you feel as though nothing had happened. You wait a moment expecting a burst of energy to appear but it seems as if you were wrong about this pond. You stand up still curious about what you felt before and turn back to the trail.')
+
+    # each move with a dice is randomized and if the roll is less than or equal to a given value damage is taken from the player or wolf
+    # a players damage is tracked through the player class in player.py
     print('')
-    print_dramatic_text('As you continue deeper into the forest, the trees grow closer together, blocking out even more sunlight. Suddenly you hear a low growl coming from somewhere behind you. You turn around, only to find an enormous wolf standing directly behind you. It slowly approaches and before you have time to react it lunges towards you, leaving you no choice but to fight.')    
+    print_dramatic_text('As you leave the pond and continue deeper into the forest, the trees grow closer together, blocking out even more sunlight. Suddenly you hear a low growl coming from somewhere behind you. You turn around, only to find an enormous wolf standing directly behind you. It slowly approaches and before you have time to react it lunges towards you, leaving you no choice but to fight.')    
     print('')
     input('Roll a d6 for your first move.')
     move_one = random.randint(1,6)
@@ -123,15 +148,15 @@ if __name__ == '__main__':
     elif move_one <= 6:
         print_dramatic_text('You quickly dodge the wolf\'s attacks and land your own strike against it.')
         final_boss.take_damage(20)
-    print('')
+    print('') # after health is subtracted the player and wolfs health is printed as until either is equal to or less than zero
     print(f'The Big Bad Wolf\'s current health is: {final_boss.health} and {player_one.name}\'s health is: {player_one.health}')
     print('')
     print_dramatic_text('The wolf quickly prepares to attack again.')
     print('')
+
     input('Roll a d20 for your next move.')
     move_two = random.randint(1,20)
     draw_d20(move_two)
-
     if move_two == 1:
         print_dramatic_text('You completely mess up your attack. The wolf takes advantage of this and hits you right across your head, knocking you backwards.')
         player_one.take_damage(40)
@@ -174,12 +199,12 @@ if __name__ == '__main__':
     print('')
     print_dramatic_text('The wolf comes at you again, is there something you can use to defend yourself?')
     print('')
-
+    # if the player takes too much damage and their health is less than or equal to zero the players game ends with sys.exit() because the wolf defeated them
     if player_one.health <= 0:
         print_dramatic_text('You have run out of health. The wolf has defeated you.')
-        print_dramatic_text('THE END')
+        print_ending_text('THE END')
         sys.exit()
-
+    # if the blade was set to true at the cottage then the player can attack the wolf but if it is still false they must take another move
     if has_silver_blade == True:
         print_dramatic_text('You suddenly remember the silver blade you discovered earlier in the cottage. You grip the blade and swing it at the wolf with all your strength. The wolf lets out a pained howl as the attack lands.')
         final_boss.take_damage(40)
@@ -199,13 +224,13 @@ if __name__ == '__main__':
             final_boss.take_damage(25)
     print('')
     print(f'The Big Bad Wolf\'s current health is: {final_boss.health} and {player_one.name}\'s health is: {player_one.health}')
-
+    # if the wolfs health is less than or equal to zero the game skips the next battle as the plauer already won and the game ends
     if final_boss.health <= 0:
         print_dramatic_text('You manage to defeat the Big Bad Wolf. It lets out a loud growl before it collapses to the ground. The forest becomes quiet once more and as you catch your breath you notice a narrow path opening between the trees. You have finally found your way out of the forest.')
-        print_dramatic_text('THE END')
+        print_ending_text('THE END')
         sys.exit()
 
-    print('')
+    print('') # the player types which stat they choose and .lower ensures that capitilization will not effect the outcome
     print_dramatic_text('Both you and the wolf are losing energy and health so you need to make one last move.')
     print_dramatic_text('Choose which stat you would like to fight with. Note: choose your highest stat.')
     chosen_stat = input('Strength        Dexterity        Intelligence:   ').lower()
@@ -246,17 +271,17 @@ if __name__ == '__main__':
 
     if player_one.health <= 0:
         print_dramatic_text('You have run out of health. The wolf has defeated you.')
-        print_dramatic_text('THE END')
+        print_ending_text('THE END')
         sys.exit()
 
     print('')
     print(f'The Big Bad Wolf\'s current health is: {final_boss.health} and {player_one.name}\'s health is: {player_one.health}')
     print('')
-
+    # if the player depletes the wolfs health to less than 20 they win but if the wolf still has a lot of health then the player loses
     if final_boss.health >= 21:
         print_dramatic_text('You attempt to make one final move, but the wolf proves too powerful. Your strength begins to fade and you realize that you cannot continue fighting. The wolf is victorious and the forest grows silent once more.')
-        print_dramatic_text('THE END')
+        print_ending_text('THE END')
     else:
         print_dramatic_text('With one final attack, you manage to defeat the Big Bad Wolf. It lets out a loud growl before it collapses to the ground. The forest becomes quiet once more and as you catch your breath you notice a narrow path opening between the trees. You have finally found your way out of the forest.')
-        print_dramatic_text('THE END')
+        print_ending_text('THE END')
 

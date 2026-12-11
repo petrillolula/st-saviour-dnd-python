@@ -26,6 +26,12 @@ class Player:
         else:
             print(f'{self.name} the {self.role} took {damage} damage!')
 
+    def pond_boost(self, boost: int):
+        self.health += boost
+        print(f'{self.name} the {self.role} gained a {boost} health boost!')
+
+
+
 class Final_boss:
 
     def __init__(boss, name: str, role: str):
