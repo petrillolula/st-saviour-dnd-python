@@ -115,7 +115,7 @@ if __name__ == '__main__':
     else:
         print("Invalid choice.")
         sys.exit()
-
+    print('')
     # two dice rols are made and if they are equal to eachother then the player is given a boost to their overall health
     print_dramatic_text('While you get back on your journey to escape the forest, you stumble upon a beautiful glistening pond. You don\'t understand why but you feel compelled to walk further. Just by getting closer to the pond you feel stronger somehow, it appears as if this pond could benefit you greatly. Curious, you reach out your hands in a cup and gather water to sip from.')
     input('Roll two d4\'s to determine if this magical pond may help you. You must roll doubles to gain an advantage.')
@@ -284,4 +284,3 @@ if __name__ == '__main__':
     else:
         print_dramatic_text('With one final attack, you manage to defeat the Big Bad Wolf. It lets out a loud growl before it collapses to the ground. The forest becomes quiet once more and as you catch your breath you notice a narrow path opening between the trees. You have finally found your way out of the forest.')
         print_ending_text('THE END')
-
