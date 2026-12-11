@@ -9,7 +9,7 @@ class Player:
     def __init__(self, name: str, role: str):
         self.name = name
         self.role = role
-        self.health = 100
+        self.health = 90
         self.is_alive = True
 
     def generate_stats(self):
@@ -23,7 +23,6 @@ class Player:
         if self.health <= 0:
             self.is_alive = False
             print(f'{self.name} the {self.role} took fatal damage!')
-            sys.exit()
         else:
             print(f'{self.name} the {self.role} took {damage} damage!')
 
