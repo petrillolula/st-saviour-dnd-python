@@ -6,7 +6,7 @@ from player import Player
 from player import Final_boss
 from draw import draw_d20, draw_d6, draw_d4
 
-def print_dramatic_text(text: str, delay=0.05):
+def print_dramatic_text(text: str, delay=0.04):
     for char in text:
         print(char, end='', flush=True)
         time.sleep(delay)

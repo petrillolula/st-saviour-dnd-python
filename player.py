@@ -30,8 +30,6 @@ class Player:
         self.health += boost
         print(f'{self.name} the {self.role} gained a {boost} health boost!')
 
-
-
 class Final_boss:
 
     def __init__(boss, name: str, role: str):
