@@ -65,7 +65,7 @@ if __name__ == '__main__':
     print('')
     print_dramatic_text('After a grueling walk through the forest, you spot a small weathered cabin in the distance. As you approach, you notice deep scratches along the outside and strange footprints once again, this time leading up to the entrance. The windows are dark and the cabin seems to be abandoned but you cautiously approach the door and knock. There is no answer. But maybe something inside could help you on your journey. What do you do?')
     print('')
-    cottage = input('Do you try to break in (1), go around the back of the cabin (2), or disregard the house and head back to the forest (3)? Note: You should consider your stats when making this decision. ')
+    cottage = input('Do you 1) try to break in, 2) go around the back of the cabin, or 3) disregard the house and head back to the forest (3)? Note: You should consider your stats when making this decision. ')
     
     print('')
     if cottage == "1":
