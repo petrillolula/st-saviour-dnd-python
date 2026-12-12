@@ -35,15 +35,15 @@ if __name__ == '__main__':
     print('Press enter to roll for your stats.')
     # each stat the player has is randomized between 6 and 20 and saved to be used in the game later
     input('Strength:')
-    strength = random.randint(6,20)
+    strength = random.randint(8,20)
     draw_d20(strength)
 
     input('Intelligence:')
-    intelligence = random.randint(6,20)
+    intelligence = random.randint(8,20)
     draw_d20(intelligence)
 
     input('Dexterity:')
-    dexterity = random.randint(6,20)
+    dexterity = random.randint(8,20)
     draw_d20(dexterity)
 
     print(f'Your strength stat is: {strength}')
